@@ -24,12 +24,13 @@ const nameFontSize = (name: string, compact = false) => {
 
 const PlayerCard: React.FC<{
   player: Player;
+  teamId: string;
   teamIndex: number;
   playerIndex: number;
   isCaptain?: boolean;
-}> = ({player, teamIndex, playerIndex, isCaptain = false}) => {
+}> = ({player, teamId, teamIndex, playerIndex, isCaptain = false}) => {
   const frame = useCurrentFrame();
-  const asset = playerSummaryAsset(player);
+  const asset = playerSummaryAsset(player, teamId);
   const revealStart = 18 + teamIndex * 8 + playerIndex * 3;
 
   return (
@@ -198,6 +199,7 @@ const TeamRow: React.FC<{team: Team; index: number}> = ({team, index}) => {
           <PlayerCard
             key={`${player.playerId ?? player.name}-${playerIndex}`}
             player={player}
+            teamId={team.id}
             teamIndex={index}
             playerIndex={playerIndex}
             isCaptain={player.playerId === team.captainId}

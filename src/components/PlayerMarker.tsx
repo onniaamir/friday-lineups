@@ -9,13 +9,14 @@ export const MARKER_HEIGHT = 225;
 
 export const PlayerMarker: React.FC<{
   player: Player;
+  teamId?: string;
   color: string;
   darkText: boolean;
   startFrame: number;
   isCaptain?: boolean;
-}> = ({player, color, darkText, startFrame, isCaptain = false}) => {
+}> = ({player, teamId, color, darkText, startFrame, isCaptain = false}) => {
   const frame = useCurrentFrame();
-  const presentationAsset = playerLineupAsset(player);
+  const presentationAsset = playerLineupAsset(player, teamId);
 
   return (
     <div

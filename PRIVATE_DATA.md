@@ -103,6 +103,22 @@ weekly display name, an ordinal, and optional position preferences. A structured
 weekly input may set `guestNumber`; otherwise the planner assigns the next
 available ordinal. They require no asset folder or media.
 
+## Team-color still images
+
+Keep the registry's `lineupStatic` pointing to the original image. Optional
+siblings named `lineup-static-blue.png`, `lineup-static-white.png`, and
+`lineup-static-red.png` are selected by the player's team ID. JPG, JPEG, and WebP
+are also supported, after PNG in that preference order. If the original shirt
+already matches a team color, copy the original to that color's filename.
+
+`npm run setup:private` discovers existing variants and generates
+`private-data/src/team-color-assets.ts`, exposed through an ignored runtime
+link at `src/data/team-color-assets.ts`. Run setup after changing variants;
+the npm Studio, still, and render commands refresh it automatically.
+Missing colors retain the original fallback behavior. Team-color stills take
+priority over posters for team scenes, including the intro. Neutral goalkeepers
+and video clips retain their original selection.
+
 ## Active weekly lineup
 
 `private-data/src/weekly-lineup.ts` must export `weeklyLineup` with the `Lineup`
@@ -147,6 +163,7 @@ This creates ignored links at:
 src/data/player-registry.ts
 src/data/weekly-lineup.ts
 src/data/final-summary-preview.ts
+src/data/team-color-assets.ts
 public/private
 lineups
 ```

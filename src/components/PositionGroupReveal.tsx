@@ -35,7 +35,7 @@ const PosterArtwork: React.FC<{
   lineupClipFreezeFrame,
 }) => {
   const frame = useCurrentFrame();
-  const stillAsset = playLineupClip ? playerLineupAsset(player) : playerPosterAsset(player);
+  const stillAsset = playLineupClip ? playerLineupAsset(player, team.id) : playerPosterAsset(player, team.id);
   const showClip =
     playLineupClip && player.lineupClip && (lineupClipFreezeFrame !== undefined || frame < 73);
 

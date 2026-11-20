@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prestudio": "npm run setup:private",
+    "prerender": "npm run setup:private",
+    "prestill": "npm run setup:private",
     "studio": "remotion studio --no-open",
     "render": "remotion render SundayLineups out/sunday-lineups.mp4",
     "still": "remotion still SundayLineups out/lineup-preview.png --frame=330",

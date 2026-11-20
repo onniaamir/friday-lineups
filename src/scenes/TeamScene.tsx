@@ -64,7 +64,7 @@ const SubstituteOverlay: React.FC<{players: Player[]; team: Team}> = ({players, 
       </div>
       <div style={{display: 'flex', gap: 14}}>
         {players.map((player) => {
-          const source = playerLineupAsset(player);
+          const source = playerLineupAsset(player, team.id);
 
           return (
             <div
@@ -152,6 +152,7 @@ export const TeamScene: React.FC<{team: Team}> = ({team}) => {
           <PlayerMarker
             key={player.playerId ?? player.name}
             player={player}
+            teamId={team.id}
             color={team.color}
             darkText={darkText}
             startFrame={markerStart(player.position)}

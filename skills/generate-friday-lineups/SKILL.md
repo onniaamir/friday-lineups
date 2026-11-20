@@ -26,6 +26,30 @@ npm run setup:private
 If it reports missing files, stop and direct the user to `PRIVATE_DATA.md`. Do
 not invent player data, use public examples, or create placeholder registries.
 
+## Use team-colored still images
+
+Player variants live beside the original in
+`private-data/assets/players/<folder>/lineup-static-blue.png`,
+`lineup-static-white.png`, and `lineup-static-red.png`. PNG, JPG, JPEG, and WebP
+are supported, in that preference order. Keep the registry's `lineupStatic`
+pointing to the original. `setup:private` indexes existing variants into an
+ignored private module; rerun it after adding, removing, or renaming images.
+
+The renderer chooses the weekly team's matching variant for all team stills,
+including intro posters, positional reveals, markers, substitutes, and the final
+summary. It falls back to the existing artwork order when that color is absent.
+Neutral goalkeepers and video clips retain their existing media selection.
+Do not rewrite original media paths or generate variants during a routine weekly
+run. Available variants need no separate weekly approval.
+
+When asked to create variants, inspect each original shirt first. Reuse a clear
+blue, white, or red original by copying it to the corresponding color filename,
+and generate only the other two. Generate all three for other colors, unclear
+shirts, or shirtless players. Preserve identity, pose, framing, and background;
+edit only the shirt (add a jersey for a shirtless player). Preserve originals,
+reuse existing variants, and do one generation per missing color without a
+review/retry cycle unless requested.
+
 ## Parse the request
 
 Require blue, white, and red team lists. Ask for one captain from each team when
@@ -191,8 +215,9 @@ current plan order only as the final tie-breaker. Archives without an explicit
 history.
 
 Present the three recommendations first, followed by all other eligible options
-for each team and their available media types. Explain that the intro uses
-`poster` first, then `lineupStatic`, then `image`. Stop and ask the user to
+for each team and their available media types, including matching team-color
+stills. Explain that the intro uses the matching team-color still first, then
+`poster`, `lineupStatic`, and `image`. Stop and ask the user to
 approve all three players or name replacements. Do not silently accept the
 automatic renderer fallback, and do not run `apply` or render before this
 approval.

@@ -22,6 +22,7 @@ const prohibitedExact = new Set([
   'src/data/player-registry.ts',
   'src/data/weekly-lineup.ts',
   'src/data/final-summary-preview.ts',
+  'src/data/team-color-assets.ts',
   'public/private',
   'lineups',
 ]);

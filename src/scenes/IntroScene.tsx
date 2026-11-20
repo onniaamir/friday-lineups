@@ -21,7 +21,7 @@ const PosterPanel: React.FC<{
   team: Team;
   player?: Player;
 } & IntroPosterLayout> = ({team, player, left, top, width, height, angle, objectPosition, zIndex}) => {
-  const source = player ? playerPosterAsset(player) : ANONYMOUS_PLAYER_ASSET;
+  const source = player ? playerPosterAsset(player, team.id) : ANONYMOUS_PLAYER_ASSET;
 
   return (
     <div
