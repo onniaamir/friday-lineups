@@ -1,6 +1,6 @@
 ---
 name: generate-friday-lineups
-description: Plan, approve, and render this repository's weekly vertical Remotion lineup video from pasted blue, white, and red team lists, temporary guests, and optional neutral goalkeepers. Use when the user provides weekly football teams, mentions a player plus-one, guest, or friend marker such as חבר followed by a player name, asks for a Friday lineup or team-reveal video, or invokes $generate-friday-lineups. Communicate in English, explicitly resolve unknown or ambiguous identities as an existing alias, permanent new player, or week-only guest, require formation and intro-poster player approval, then create the WhatsApp-compatible MP4.
+description: Plan, approve, and render this repository's weekly vertical Remotion lineup video from pasted blue, white, and red team lists, temporary guests, and optional neutral goalkeepers. Use when the user provides weekly football teams, mentions a player plus-one, guest, or friend marker such as חבר followed by a player name, asks for a Friday lineup or team-reveal video, or invokes $generate-friday-lineups. Communicate in English, explicitly resolve unknown or ambiguous identities as an existing alias, permanent new player, or week-only guest, approve the formation and create a themed pregame cover with the user, then create the WhatsApp-compatible MP4.
 ---
 
 # Generate Friday Lineups
@@ -36,7 +36,7 @@ pointing to the original. `setup:private` indexes existing variants into an
 ignored private module; rerun it after adding, removing, or renaming images.
 
 The renderer chooses the weekly team's matching variant for all team stills,
-including intro posters, positional reveals, markers, substitutes, and the final
+including positional reveals, markers, substitutes, and the final
 summary. It falls back to the existing artwork order when that color is absent.
 Neutral goalkeepers and video clips retain their existing media selection.
 Do not rewrite original media paths or generate variants during a routine weekly
@@ -192,53 +192,35 @@ npm run weekly -- show --plan /tmp/friday-lineups-plan.json
 
 Stop again for explicit approval. A revision request is not approval.
 
-## Approve the intro poster players
+## Create the weekly pregame cover
 
-After formation approval and before `apply` or rendering, propose exactly one
-intro poster player from each team. This is a separate mandatory approval
-checkpoint; formation approval does not approve the poster players.
+After formation approval, ask which topic and visual style the user wants this
+week. If they want inspiration, look up timely events or trends from the seven
+days leading into matchday, verify the dates, and pitch a few concrete pregame
+scenes with source links. Build on a theme they already supplied. Agree on the
+scene and who appears before generating. Choose as few or as many of the week's
+participants as the concept needs, including a scene with no players.
 
-Read the current plan, `private-data/src/player-registry.ts`, the corresponding
-files under `private-data/assets/players/`, and prior dated plans in
-`private-data/lineups/`. For each current team, list every registered teammate
-with at least one existing still-image file referenced by `poster`,
-`lineupStatic`, or `image`. Show the exact available media types beside each
-name. Do not count a registry path whose file is missing, a `lineupClip` by
-itself, a guest, goalkeeper, or player from another team as an eligible option.
+Use image generation to make an original vertical 9:16 opening frame. Depict
+arrival, preparation, or anticipation before kickoff. For each featured player,
+inspect and supply a real likeness reference, using private player media or a
+photo the user provides. If a reference is missing, ask for one or agree on a
+different depiction. A poster asset and one representative per team are both
+optional. Match shirts to the approved teams and use the plan's match date for
+any date on the artwork.
 
-Recommend one eligible player per team. Favor a player who has never appeared
-as an archived `introPlayerId`; otherwise favor the player used least recently,
-using fewer total appearances as a tie-breaker. Avoid repeating any player from
-the most recent archived week when that team has another eligible option. Use
-current plan order only as the final tie-breaker. Archives without an explicit
-`introPlayerId` do not establish who appeared and must not be treated as poster
-history.
-
-Present the three recommendations first, followed by all other eligible options
-for each team and their available media types, including matching team-color
-stills. Explain that the intro uses the matching team-color still first, then
-`poster`, `lineupStatic`, and `image`. Stop and ask the user to
-approve all three players or name replacements. Do not silently accept the
-automatic renderer fallback, and do not run `apply` or render before this
-approval.
-
-After approval, write each selected registered stable ID to that team's
-`introPlayerId` in `/tmp/friday-lineups-plan.json`. Run:
-
-```bash
-npm run weekly -- show --plan /tmp/friday-lineups-plan.json
-```
-
-Confirm that the output names the three approved intro poster players and that
-the formation, captains, substitutes, guests, soundtrack, and goalkeepers are
-unchanged. If it differs, stop and correct the plan. When it matches, the
-poster-player approval authorizes these three `introPlayerId` edits without a
-third approval checkpoint.
+Show the generated cover and let the user choose it or request revisions.
+Save the selected image under
+`private-data/assets/covers/YYYY-MM-DD/<filename>` using the plan date, a
+simple filename such as `cover-01.png`, and its actual image extension (PNG,
+JPEG or WebP). Give replacements fresh filenames so earlier artwork survives.
+Set the draft plan's top-level `coverImage` to
+`private/covers/YYYY-MM-DD/<filename>`. Run `weekly -- show` via npm and
+verify the selected path. This image fills the intro from the first frame.
 
 ## Apply and render
 
-Proceed only after explicit formation approval and explicit approval of all
-three intro poster players. If the draft plan is unavailable, ask for the teams
+Proceed with the approved formation and selected cover. If the draft plan is unavailable, ask for the teams
 again. Immediately before `apply` and rendering, read the final plan and state
 which song will play and its start offset. If either differs from the approved
 proposal, show the change and get approval before rendering.

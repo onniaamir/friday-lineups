@@ -35,6 +35,7 @@ export type Lineup = {
   temperature: string;
   weatherLabel: string;
   groupIcon?: string;
+  coverImage?: string;
   soundtrack?: string;
   soundtrackStartAtSeconds?: number;
   goalkeepers: Player[];

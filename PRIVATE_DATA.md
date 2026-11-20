@@ -18,6 +18,8 @@ private-data/
 │   │       ├── poster.png
 │   │       ├── lineup-static.png
 │   │       └── lineup-clip.mp4
+│   ├── covers/YYYY-MM-DD/
+│   │   └── cover-01.png
 │   ├── branding/
 │   │   └── group-icon.png
 │   └── audio/
@@ -116,7 +118,8 @@ already matches a team color, copy the original to that color's filename.
 link at `src/data/team-color-assets.ts`. Run setup after changing variants;
 the npm Studio, still, and render commands refresh it automatically.
 Missing colors retain the original fallback behavior. Team-color stills take
-priority over posters for team scenes, including the intro. Neutral goalkeepers
+priority over posters for team scenes and legacy poster intros. A weekly
+`coverImage` fills the opening scene on its own. Neutral goalkeepers
 and video clips retain their original selection.
 
 ## Active weekly lineup

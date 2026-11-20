@@ -51,7 +51,7 @@ The workflow:
    `private-data/src/player-registry.ts`.
 3. Rejects unknown, ambiguous, duplicate, or out-of-team captain identities.
 4. Proposes five starters, positions, substitutes, and captains.
-5. Stops for explicit human approval.
+5. Gets formation approval, then works with you on a pregame cover theme, visual style, and cast. You can ask for ideas from the past week and revise the generated cover before choosing it.
 6. Writes the approved active lineup to
    `private-data/src/weekly-lineup.ts`.
 7. Archives stable player IDs and week-only guest references under
@@ -67,7 +67,11 @@ npm run weekly -- apply --plan /tmp/friday-lineups-plan.json
 npm run render:weekly -- --date YYYY-MM-DD
 ```
 
-Do not run `apply` until the formation is explicitly approved.
+For a new weekly video, select the cover before applying the approved formation.
+Save the image in `private-data/assets/covers/YYYY-MM-DD/` and set the plan's
+`coverImage` to its `private/covers/YYYY-MM-DD/<filename>` asset path.
+The intro displays it full-screen. Archived plans without this field use the
+original poster layout.
 
 To show captain badges in the reveal and final summary, include all three
 captains in the weekly input. Each value must resolve to a registered player on

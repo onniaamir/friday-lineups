@@ -32,7 +32,7 @@ targets under `private-data/`, not separate copies.
 - `src/data/formation.ts`: five-slot optimizer and substitute selection.
 - `private-data/src/weekly-lineup.ts`: generated active lineup.
 - `scripts/weekly-lineup-cli.ts`: plan, validate, show, and apply commands.
-- `src/scenes/IntroScene.tsx`: fixed three-team opening.
+- `src/scenes/IntroScene.tsx`: weekly cover or legacy three-team opening.
 - `src/scenes/TeamScene.tsx`: positional reveals and substitutes.
 - `src/scenes/FinalScene.tsx`: fixed closing roster layout and visual order.
 - `src/data/lineup-backgrounds.ts`: public backgrounds and pitch calibration.
@@ -77,7 +77,8 @@ Use the included `generate-friday-lineups` skill when available:
 3. Run `npm run weekly -- plan ...`.
 4. Present the proposed formation and stop for explicit approval.
 5. Validate requested revisions with `show` using stable player IDs.
-6. Only after approval, run `apply` and `render:weekly`.
+6. After formation approval, agree on a pregame cover theme and cast, generate the image, and preview it with the user.
+7. Set the selected `coverImage` in the plan, validate with `show`, then run `apply` and `render:weekly`.
 
 `apply` writes directly to `private-data/src/weekly-lineup.ts` and
 `private-data/lineups/`. Do not bypass the approval boundary.

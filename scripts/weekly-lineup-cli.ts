@@ -38,6 +38,7 @@ type TeamPlan = {
 type WeeklyPlan = {
   version: 2;
   date: string;
+  coverImage?: string;
   soundtrack?: string;
   soundtrackStartAtSeconds?: number;
   guests: GuestPlan[];
@@ -285,6 +286,16 @@ const buildPlan = (input: WeeklyInput): WeeklyPlan => {
 const validatePlan = (plan: WeeklyPlan) => {
   if (plan.version !== 2) fail(`Unsupported plan version: ${String(plan.version)}`);
   validateDate(plan.date);
+  if (plan.coverImage !== undefined) {
+    const cover = plan.coverImage;
+    const prefix = `private/covers/${plan.date}/`;
+    if (typeof cover !== 'string' || !cover.startsWith(prefix) ||
+        !/^[a-zA-Z0-9_-]+\.(png|jpe?g|webp)$/.test(cover.slice(prefix.length))) {
+      fail(`coverImage must be an image filename under ${prefix}`);
+    }
+    const file = path.join(projectRoot, 'private-data/assets', cover.slice('private/'.length));
+    if (!fs.statSync(file, {throwIfNoEntry: false})?.isFile()) fail(`Cover image is missing: ${cover}`);
+  }
   if (plan.soundtrack) {
     const audioRoot = path.resolve(projectRoot, 'private-data/assets/audio');
     const relativeSoundtrack = plan.soundtrack.slice('private/audio/'.length);
@@ -349,13 +360,14 @@ const formationLine = (plan: WeeklyPlan, left: ParticipantId, leftPosition: stri
   `        ${participantName(plan, left)} (${leftPosition})          ${participantName(plan, right)} (${rightPosition})`;
 const printPlan = (plan: WeeklyPlan) => {
   console.log(`\nProposed lineups — ${plan.date}\n`);
+  if (plan.coverImage) console.log(`Cover: ${plan.coverImage}`);
   console.log(`Soundtrack: ${plan.soundtrack ?? selectSoundtrack(plan.date)}\n`);
   console.log(`Soundtrack starts at: ${plan.soundtrackStartAtSeconds ?? 0}s\n`);
   for (const team of plan.teams) {
     const meta = teamDefinitions[team.id];
     console.log(`${meta.emoji} ${meta.consoleName}`);
     console.log(`Captain: ${team.captainId ? participantName(plan, team.captainId) : 'None'}`);
-    console.log(`Intro poster: ${team.introPlayerId ? participantName(plan, team.introPlayerId) : 'Automatic'}`);
+    if (!plan.coverImage && team.introPlayerId) console.log(`Intro poster: ${participantName(plan, team.introPlayerId)}`);
     console.log(formationLine(plan, team.formation.LF, 'LF', team.formation.RF, 'RF'));
     console.log('');
     console.log(formationLine(plan, team.formation.LB, 'LB', team.formation.RB, 'RB'));
@@ -421,7 +433,7 @@ export const weeklyLineup: Lineup = {
   temperature: '',
   weatherLabel: '',
   groupIcon: 'private/branding/group-icon.png',
-  soundtrack: ${JSON.stringify(plan.soundtrack ?? selectSoundtrack(plan.date))},
+  ${plan.coverImage ? `coverImage: ${JSON.stringify(plan.coverImage)},\n  ` : ''}soundtrack: ${JSON.stringify(plan.soundtrack ?? selectSoundtrack(plan.date))},
   soundtrackStartAtSeconds: ${JSON.stringify(plan.soundtrackStartAtSeconds ?? 0)},
   goalkeepers: [
 ${goalkeepers.join('\n')}

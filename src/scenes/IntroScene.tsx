@@ -65,6 +65,10 @@ const PosterPanel: React.FC<{
 };
 
 export const IntroScene: React.FC<{variationDate?: string}> = ({variationDate = weeklyLineup.matchDate}) => {
+  if (weeklyLineup.coverImage) {
+    return <Img src={staticFile(weeklyLineup.coverImage)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />;
+  }
+
   const blue = selectPlayer('blue');
   const white = selectPlayer('white');
   const red = selectPlayer('red');
