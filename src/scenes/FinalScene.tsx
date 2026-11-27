@@ -332,8 +332,8 @@ export const FinalScene: React.FC<{lineup?: Lineup}> = ({lineup = weeklyLineup})
           bottom: lineup.goalkeepers.length === 0 ? 120 : undefined,
           zIndex: 4,
           display: 'grid',
-          alignContent: 'space-between',
-          gap: 22,
+          alignContent: 'center',
+          gap: lineup.goalkeepers.length === 0 ? 80 : 22,
         }}
       >
         {teamsByVisualOrder.map((team, index) => (
