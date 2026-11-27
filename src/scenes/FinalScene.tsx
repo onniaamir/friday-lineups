@@ -329,8 +329,10 @@ export const FinalScene: React.FC<{lineup?: Lineup}> = ({lineup = weeklyLineup})
           left: 48,
           right: 48,
           top: 232,
+          bottom: lineup.goalkeepers.length === 0 ? 120 : undefined,
           zIndex: 4,
           display: 'grid',
+          alignContent: 'space-between',
           gap: 22,
         }}
       >
